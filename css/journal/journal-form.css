@@ -108,4 +108,12 @@
     & .character-limit-message {
         margin-block-end: 0.75rem;
     }
+
+    & .error-message {
+        color: var(--warning);
+        padding-block-start: 0.5em;
+        &:empty {
+            display: none;
+        }
+    }
 }

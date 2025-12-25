@@ -23,7 +23,6 @@
     --shadow-top: 0 -0.25rem 0.375rem;
     --shadow-bottom: 0 0.25rem 0.375rem;
     --shadow-right-bottom: 0.25rem 0.25rem 0.5rem;
-    --warning: red;
     --focus: 255, 165, 0;
 
     /* light mode (default) */
@@ -33,6 +32,7 @@
     --accent-colour: blue;
     --image-invert: 0;
     --shadow-colour: rgba(0, 0, 0, 0.2);
+    --warning: #b10202;
 }
 
 .darkmode {
@@ -43,6 +43,7 @@
     --accent-colour: aqua;
     --image-invert: 1;
     --shadow-colour: rgba(0, 0, 0, 0.5);
+    --warning: #ff7a7a;
 }
 /* Automatic dark mode based on system preference */
 @media (prefers-color-scheme: dark) {

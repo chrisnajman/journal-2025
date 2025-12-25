@@ -6,6 +6,9 @@ export function resetFormFields(formElements, today) {
   formElements.image.input.value = ""
   formElements.image.altText.value = ""
   formElements.image.wrapper.classList.add("hide")
+  formElements.form.querySelectorAll(".error-message").forEach((el) => {
+    el.textContent = ""
+  })
 }
 
 // Reset image alt text counter & char limit

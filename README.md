@@ -43,6 +43,7 @@ A private journal that runs entirely on your device, either via a local server o
 - Keyboard navigation and ARIA attributes for improved accessibility
 - IndexedDB storage with graceful handling of storage quota limits
 - Undo or cancel actions for entries and images before publishing
+- Custom form validation error messages
 
 [Back to menu](#menu)
 
@@ -193,6 +194,7 @@ The JavaScript has been split into separate modules, improving code modularity:
       - **character-counter.js**: Updates the alt text character counter and warns when the limit is reached.
       - **enable-required-fields.js**: Sets required attributes on the entry form inputs.
       - **form-reset.js**: Resets form fields and counters after submission or cancellation.
+      - **form-validation.js**: Logic for custom for validation error messages.
       - **index.js**: Aggregates all entry form helper functions for easy import.
       - **placeholders.js**: Populates default placeholders and clears them on focus.
     - **export entries/**
@@ -287,8 +289,7 @@ No "Live Server", no terminal commands, no Node modules - it's completely standa
 > [!NOTE]
 > All entries are saved locally using **IndexedDB**, in a database named `journal2025local`.
 
-> [!NOTE]
-> `style.css` has also been minified.
+> [!NOTE] > `style.css` has also been minified.
 
 > [!CAUTION]
 > The full application logic is inside the minified file `journal-2025-local.js`.  
@@ -311,7 +312,7 @@ The CSS is split into modules and imported into `style.css`.
 
 - Fully operable via keyboard (tab navigation and Enter/Space interactions)
 - Proper focus management with temporary visual highlighting for new entries
-- All interactive elements have appropriate ARIA attributes (e.g., `role="status"`, `aria-live="polite"`, `aria-label`)
+- All interactive elements and custom form validation error messages have appropriate ARIA attributes (e.g., `role="status"`, `aria-live="polite"`, `aria-label`)
 - Skip links and anchor targets scroll correctly even with a sticky header
 - Form elements include required attributes and descriptive placeholders
 - Loader messages are announced via ARIA live regions

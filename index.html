@@ -16,7 +16,7 @@
     <script src="./index.js" type="module"></script>
 </head>
 
-<body class="flow">
+<body class="flow" id="SOME_ID">
     <div id="loader" class="loader"><span class="visually-hidden">The page is loading...</span></div>
     <span class="visually-hidden" aria-live="polite" aria-hidden="true" id="page-loaded"></span>
     <a href="#main-content" class="element-invisible element-focusable skip-link">Skip to main content</a>
@@ -86,14 +86,17 @@
         <form class="journal-form hide" id="journal-form">
             <header class="journal-form-header">
                 <h2>New Entry</h2>
-                <div class="date-picker">
+                <div class="date-picker form-group">
                     <label for="journal-entry-date">Date</label>
-                    <input type="date" class="journal-entry-date" id="journal-entry-date">
+                    <input type="date" class="journal-entry-date" id="journal-entry-date"
+                        data-error="You have to set a date for an entry" required>
+                    <span class="error-message" aria-live="polite"></span>
                 </div>
             </header>
-            <div class="journal-form-heading">
+            <div class="journal-form-heading form-group">
                 <label for="journal-heading">Title (required)</label>
                 <input id="journal-heading" type="text" placeholder="Enter a title..." required>
+                <span class="error-message" aria-live="polite"></span>
             </div>
 
             <div class="journal-image-input">
@@ -125,10 +128,11 @@
             </div>
 
 
-            <div class="journal-form-text">
+            <div class="journal-form-text form-group">
                 <label for="journal-text">Text (required)</label>
                 <textarea rows="10" cols="15" name="journal-text" id="journal-text" placeholder="Enter some text..."
                     required></textarea>
+                <span class="error-message" aria-live="polite"></span>
             </div>
 
             <div class="btn-group">
